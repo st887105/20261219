@@ -75,6 +75,7 @@ h2 small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
 .car .nav{display:flex;justify-content:center;gap:10px;align-items:center}
 .car .nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
 .dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#c8d3d7;display:block}.dots i.on{background:var(--deep)}
+.post{white-space:pre-wrap;font-family:inherit;font-size:.92rem;background:#f6f9fa;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;line-height:1.7}
 /* stats */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:760px){.stats{grid-template-columns:1fr}}
@@ -120,7 +121,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
  <a class="brand" href="#top">車城國小｜星之航道PBL</a>
  <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false">☰</button>
  <nav class="menu" id="menu">
-  <a href="#intro">課程簡介</a><a href="#lessons">六節課</a><a href="#stats">四學與AI</a><a href="#rules">AI燈號</a><a href="#files">學習單與教案</a><a href="#media">成果影片</a>
+  <a href="#intro">課程簡介</a><a href="#lessons">六節課</a><a href="#stats">四學與AI</a><a href="#rules">AI燈號</a><a href="#files">學習單與分享文</a><a href="#media">成果影片</a>
  </nav>
 </div></header>
 
@@ -200,7 +201,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
 </section>
 
 <section id="files">
- <h2>學習單與教案</h2>
+ <h2>學習單、教案與分享文</h2>
  <details open><summary>紙本學習單（A4 兩頁）</summary><div class="in">
   <p style="margin-top:0">六個任務對應六節課，每個任務標出四學、AI 分鐘與燈號。學生只寫組別與座號；書寫格加大，類地／類木比較精簡為三項。</p>
   <a class="btn" href="files/star-voyage-worksheet.pdf" target="_blank" rel="noopener" data-toast="已開啟學習單 PDF">下載學習單 PDF</a>
@@ -208,6 +209,44 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
  <details><summary>完整教案</summary><div class="in">
   <p style="margin-top:0">依《中小學數位與教學指引—數位學習教學方案》格式：設計理念、AI 素養、學習目標、六節教學活動、評量規準與教學反思。</p>
   <a class="btn" href="lesson.html" data-toast="開啟教案頁">看完整教案</a>
+ </div></details>
+ <details><summary>粉專分享文（短版，配 1 張照片）</summary><div class="in">
+  <pre class="post" id="postShort">🚀 五年級資訊課「星之航道 PBL」，6 節、240 分鐘，先查證、再創作。
+
+1｜E度查類地／類木行星，填比較表
+2｜追問 E度至少 3 題，討論外星人與環境
+3｜Canva 把自己的臉做成外星人，小組共編簡報
+4｜分組報告，用句型互相回饋
+5｜學影像界線，Gemini 生圖標註「@Gemini AI」
+6｜徽章機做鑰匙圈，回顧慢 AI 與快 AI
+
+用快 AI 前先想：「這符合我學到的事實嗎？」
+
+車城國小資訊老師徐吉德
+
+#車城國小 #資訊課 #PBL #因材網 #AI素養 #數位四學</pre>
+  <button class="btn copy" data-copy="postShort">複製短版</button>
+ </div></details>
+ <details><summary>粉專分享文（長版，配 5 張照片）</summary><div class="in">
+  <pre class="post" id="postLong">🚀 五年級資訊課成果｜星之航道 PBL
+
+6 節課、240 分鐘，孩子先查證事實，再完成外星人創作。
+
+1｜用因材網 E度查類地、類木行星差別，填比較表
+2｜和 E度討論外星人樣貌與環境，至少追問 3 題
+3｜用 Canva 把自己的臉做成外星人，小組共編簡報
+4｜分組上台報告，同學用句型互相回饋
+5｜先學影像界線（不用同學照片、不惡意改圖），再用 Gemini 生成延續自己設定的外星人圖，標註「@Gemini AI」
+6｜用徽章機壓成鑰匙圈帶回家，回顧慢 AI 與快 AI
+
+課程用「數位四學」：教師導學 45 分、學生自學 80 分、組內共學 60 分、組間互學 55 分。AI 共用 60 分鐘，先和 E度（慢 AI）對話查證 40 分鐘，才用 Gemini（快 AI）生圖 20 分鐘。
+
+快的 AI 很方便，但用之前先想一想：「這符合我學到的事實嗎？」
+
+車城國小資訊老師徐吉德
+
+#車城國小 #資訊課 #PBL #因材網 #AI素養</pre>
+  <button class="btn copy" data-copy="postLong">複製長版</button>
  </div></details>
  <details><summary>學習評量規準</summary><div class="in" style="overflow-x:auto">
   <table>
@@ -238,7 +277,6 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
 
 <footer>
  車城國小資訊老師徐吉德整理製作@2026
- <div class="ver">v1.4｜2026-12-19 六節課改成上下兩排（1–3、4–6），不用左右滑動<br>v1.3｜2026-12-19 第2節補 E度 對話截圖、第5節補任務網站截圖；學習單改版（題目精簡、格子加大、刪自我評量）<br>v1.2｜2026-12-19 放入課程主視覺與 9 張課堂照片（徽章姓名已模糊）<br>v1.1｜2026-12-19 全班 20 人；Canva 去背不計入 AI 時間（學生用 AI 60 分）<br>v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mx" aria-label="關閉">×</button><div id="mbody"></div></div></div>
@@ -301,6 +339,7 @@ menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open
 // toast
 const toast=document.getElementById('toast');let tt;
 function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>showToast('已複製，可以貼到粉專')).catch(()=>showToast('請長按文字手動複製'))}));
 document.querySelectorAll('[data-toast]').forEach(a=>a.addEventListener('click',()=>showToast(a.dataset.toast)));
 // hero visual: show image if present
 const hv=new Image();hv.onload=()=>{document.getElementById('heroVisual').innerHTML='';document.getElementById('heroVisual').appendChild(hv);hv.alt='星之航道課程主視覺'};hv.src='images/hero.jpg';

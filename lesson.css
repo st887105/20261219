@@ -1,0 +1,6 @@
+body{font-family:"Noto Sans TC","微軟正黑體",sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1e2a32;line-height:1.7}
+h1{font-size:1.6rem;color:#1F4E5F}h2{color:#1F4E5F;border-left:6px solid #74BCC0;padding-left:8px;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}th,td{border:1px solid #c9d6dc;padding:6px 8px;vertical-align:top;text-align:left}th{background:#e3f1f2}
+blockquote{color:#555;border-left:4px solid #ddd;margin:0;padding-left:10px}
+.back{display:inline-block;margin:8px 0 16px;color:#1F4E5F}
+@media print{.back{display:none}}

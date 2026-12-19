@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>車城國小｜星之航道PBL課程成果</title>
+<meta name="description" content="車城國小五年級資訊課 PBL 專題：從 E度 慢AI 到 Gemini 快AI 的外星人設計，6 節課成果。">
+<style>
+:root{--teal:#74BCC0;--deep:#1F4E5F;--ink:#1e2a32;--muted:#5b6b73;--bg:#f5f8f9;--card:#fff;--line:#dbe5e8;
+--c1:#9CCB6B;--c2:#1F4E5F;--c3:#C9407A;--c4:#7B3FA0;--c5:#E8738F;--c6:#3E86C6;--g:#2E9E4F;--y:#E8A800;--r:#D93025}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","微軟正黑體","PingFang TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--deep)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* nav */
+header.top{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-weight:700;letter-spacing:.5px;color:#fff;text-decoration:none}
+nav.menu{display:flex;gap:18px}
+nav.menu a{color:#dff2f3;text-decoration:none;font-size:.95rem}
+nav.menu a:hover{color:#fff;text-decoration:underline}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;padding:4px 8px}
+@media(max-width:760px){
+ .burger{display:block}
+ nav.menu{position:absolute;top:56px;left:0;right:0;background:var(--deep);flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:max-height .25s}
+ nav.menu.open{max-height:400px}
+ nav.menu a{padding:12px 18px;border-top:1px solid rgba(255,255,255,.12)}
+}
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2a35,#1F4E5F 55%,#2f7d86);color:#fff;padding:42px 0 34px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff9,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff8,transparent),radial-gradient(2px 2px at 85% 65%,#fff7,transparent),radial-gradient(1px 1px at 40% 75%,#fff9,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff6,transparent)}
+.hero .wrap{position:relative}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.4rem)}
+.hero p.sub{margin:0;color:#d4eef0;font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:.88rem}
+.visual{border-radius:14px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;color:#cfe9eb;overflow:hidden}
+.visual img{width:100%;height:100%;object-fit:cover;display:block}
+.updated{font-size:.85rem;color:#b9dfe2;margin-top:10px}
+/* sections */
+section{padding:38px 0 8px}
+h2{font-size:1.45rem;margin:0 0 6px;color:var(--deep)}
+h2 small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+.tip{border-bottom:2px dotted var(--teal);cursor:help;position:relative}
+.tip .tt{visibility:hidden;opacity:0;position:absolute;left:50%;bottom:130%;transform:translateX(-50%);width:230px;background:#16323c;color:#fff;font-size:.85rem;line-height:1.5;padding:8px 10px;border-radius:8px;transition:opacity .15s;z-index:5}
+.tip:hover .tt,.tip:focus .tt{visibility:visible;opacity:1}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.flow span{background:#e8f4f5;border-radius:8px;padding:4px 10px;font-size:.9rem}
+.flow b{color:var(--teal)}
+/* carousel */
+.car{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.lesson{flex:0 0 min(360px,86%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.lesson .hd{color:#fff;padding:14px 16px 12px;position:relative}
+.lesson .no{position:absolute;top:10px;right:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700}
+.lesson .hd h3{margin:0;font-size:1.15rem;padding-right:48px}
+.lesson .hd p{margin:2px 0 0;font-size:.9rem;opacity:.92;padding-right:48px}
+.lesson .bd{padding:12px 16px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.8rem;border-radius:6px;padding:2px 8px;background:#eef2f4}
+.tag.ai{background:#fff;border:1px solid var(--line)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}.n{background:#b7c2c7}
+.photo{margin-top:auto;border:2px dashed var(--line);border-radius:10px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;text-align:center;background:#fafcfc;cursor:pointer;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.lesson ul{margin:0;padding-left:1.2em;font-size:.92rem}
+.btn{border:0;background:var(--deep);color:#fff;border-radius:8px;padding:8px 14px;font-size:.92rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--deep)}
+.car .nav{display:flex;justify-content:center;gap:10px;align-items:center}
+.car .nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#c8d3d7;display:block}.dots i.on{background:var(--deep)}
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.92rem}
+.bar .lab{width:84px;flex:none}
+.bar .bg{flex:1;background:#eef3f4;border-radius:6px;height:22px;overflow:hidden}
+.bar .fg{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:.8rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:#e7f2f3}
+td:first-child,th:first-child{text-align:left}
+.big{font-size:2rem;font-weight:700;color:var(--deep);line-height:1.1}
+/* lights */
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.lights{grid-template-columns:1fr}}
+.light{border:2px solid;border-radius:12px;padding:12px 14px;background:#fff}
+.light h4{margin:0 0 4px}
+.light.g{border-color:var(--g)}.light.y{border-color:var(--y)}.light.r{border-color:var(--r)}
+.light.g,.light.y,.light.r{background:#fff}
+/* accordion */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--deep);list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--teal)}
+details[open] summary:after{content:"－"}
+details .in{padding:0 16px 14px}
+.todo{color:#9a6b00;background:#fff6dc;border-radius:6px;padding:1px 6px;font-size:.85rem}
+.slot{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);background:#fff}
+footer{margin-top:40px;background:var(--deep);color:#cfe7ea;text-align:center;padding:20px 12px;font-size:.88rem}
+footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,25,32,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:20px;position:relative}
+.modal .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.5rem;cursor:pointer}
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#16323c;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;font-size:.92rem;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top">車城國小｜星之航道PBL</a>
+ <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false">☰</button>
+ <nav class="menu" id="menu">
+  <a href="#intro">課程簡介</a><a href="#lessons">六節課</a><a href="#stats">四學與AI</a><a href="#rules">AI燈號</a><a href="#files">學習單與教案</a><a href="#media">成果影片</a>
+ </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+ <h1>星之航道：從 E度 慢AI 到 Gemini 快AI 的外星人設計</h1>
+ <p class="sub">五年級資訊課 PBL 專題｜先查證，再想像，最後做成摸得到的徽章</p>
+ <div class="meta"><span class="chip">五年級</span><span class="chip">6 節・240 分鐘</span><span class="chip">數位四學</span><span class="chip">學生用 AI 75 分鐘</span></div>
+ <div class="visual" id="heroVisual"><div>課程主視覺製作中<br><small>（自主四學模式圖，完成後放這裡）</small></div></div>
+ <div class="updated">資料更新日期：20261219</div>
+</div></div>
+
+<main class="wrap">
+
+<section id="intro">
+ <h2>課程簡介</h2>
+ <div class="intro">
+  <div class="card">
+   <p style="margin-top:0">孩子對太空很好奇，卻常把八大行星分類記錯，也習慣讓 AI 一鍵生圖。這門課先讓學生用因材網 E度「慢慢問」，查出<span class="tip" tabindex="0">類地行星<span class="tt">水星、金星、地球、火星。體積小、密度大，有岩石構成的堅硬表面。</span></span>和<span class="tip" tabindex="0">類木行星<span class="tt">木星、土星、天王星、海王星。體積大、密度小，主要由氣體組成，多有行星環與很多衛星。</span></span>的差別，再和 E度 討論外星人該長什麼樣子。</p>
+   <p>接著用 Canva 把自己的臉變成外星人，分組上台報告。進階時先講清楚影像使用的界線，才用 Gemini 快速生成延續設定的圖，最後壓成徽章鑰匙圈帶回家。</p>
+   <div class="flow"><span>查證行星</span><b>→</b><span>設計外星人</span><b>→</b><span>上台互評</span><b>→</b><span>懂界線再生圖</span><b>→</b><span>實體徽章</span></div>
+  </div>
+  <div class="card">
+   <div class="big">40 → 20</div>
+   <p style="margin:6px 0 0">先用 <b>40 分鐘</b>和 E度（慢AI）對話查證，才用 <b>20 分鐘</b> Gemini（快AI）生圖。</p>
+   <p style="color:var(--muted);font-size:.92rem;margin-bottom:0">快的 AI 很方便，但用之前要先想一想：這符合我學到的事實嗎？</p>
+  </div>
+ </div>
+</section>
+
+<section id="lessons">
+ <h2>六節課<small>左右滑動，點照片看詳細</small></h2>
+ <p class="lead">每節 40 分鐘，標出數位四學與學生使用 AI 的時間。</p>
+ <div class="car">
+  <div class="track" id="track"></div>
+  <div class="nav"><button id="prev" aria-label="上一節">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="下一節">›</button></div>
+ </div>
+</section>
+
+<section id="stats">
+ <h2>四學與 AI 使用時間</h2>
+ <p class="lead">6 節共 240 分鐘。第4、6節刻意不用 AI，留給上台、互評和動手做。</p>
+ <div class="stats">
+  <div class="card">
+   <h3 style="margin:0 0 6px;font-size:1.05rem">數位四學分鐘數</h3>
+   <div class="bar"><span class="lab">教師導學</span><span class="bg"><span class="fg" style="width:56%;background:var(--c5)">45 分</span></span></div>
+   <div class="bar"><span class="lab">學生自學</span><span class="bg"><span class="fg" style="width:100%;background:var(--c1)">80 分</span></span></div>
+   <div class="bar"><span class="lab">組內共學</span><span class="bg"><span class="fg" style="width:75%;background:var(--c3)">60 分</span></span></div>
+   <div class="bar"><span class="lab">組間互學</span><span class="bg"><span class="fg" style="width:69%;background:var(--c4)">55 分</span></span></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+   <h3 style="margin:0 0 6px;font-size:1.05rem">學生使用 AI：75 分鐘（約 31%）</h3>
+   <div class="bar"><span class="lab">慢AI E度</span><span class="bg"><span class="fg" style="width:100%;background:var(--c2)">40 分</span></span></div>
+   <div class="bar"><span class="lab">快AI Gemini</span><span class="bg"><span class="fg" style="width:50%;background:var(--c6)">20 分</span></span></div>
+   <div class="bar"><span class="lab">Canva 去背</span><span class="bg"><span class="fg" style="width:38%;background:var(--teal)">15 分</span></span></div>
+  </div>
+  <div class="card" style="overflow-x:auto">
+   <table>
+    <thead><tr><th>節</th><th>導學</th><th>自學</th><th>共學</th><th>互學</th><th>用AI</th></tr></thead>
+    <tbody>
+     <tr><td>1 星際探險家</td><td>5</td><td>25</td><td>10</td><td>0</td><td>20</td></tr>
+     <tr><td>2 外星生物設計師</td><td>5</td><td>20</td><td>5</td><td>10</td><td>20</td></tr>
+     <tr><td>3 Canva 變身外星人</td><td>10</td><td>15</td><td>15</td><td>0</td><td>15</td></tr>
+     <tr><td>4 分組上台</td><td>5</td><td>0</td><td>0</td><td>35</td><td>0</td></tr>
+     <tr><td>5 防護罩＋詠唱術</td><td>10</td><td>20</td><td>10</td><td>0</td><td>20</td></tr>
+     <tr><td>6 實體傳送門</td><td>10</td><td>0</td><td>20</td><td>10</td><td>0</td></tr>
+     <tr><th>合計</th><th>45</th><th>80</th><th>60</th><th>55</th><th>75</th></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="rules">
+ <h2>AI 使用紅黃綠燈規範</h2>
+ <div class="lights">
+  <div class="light g"><h4><span class="dot g"></span>綠燈｜鼓勵使用</h4>用 E度 提問理解、用 Canva 去背輔助創作。</div>
+  <div class="light y"><h4><span class="dot y"></span>黃燈｜可用但須查核</h4>AI 的答案要對照課本，作品標註「@Gemini AI」。</div>
+  <div class="light r"><h4><span class="dot r"></span>紅燈｜禁止使用</h4>不用同學的照片、不惡意改圖。</div>
+ </div>
+</section>
+
+<section id="files">
+ <h2>學習單與教案</h2>
+ <details open><summary>紙本學習單（A4 兩頁）</summary><div class="in">
+  <p style="margin-top:0">六個任務對應六節課，每個任務標出四學、AI 分鐘與燈號。學生只寫組別與座號。</p>
+  <a class="btn" href="files/star-voyage-worksheet.pdf" target="_blank" rel="noopener" data-toast="已開啟學習單 PDF">下載學習單 PDF</a>
+ </div></details>
+ <details><summary>完整教案</summary><div class="in">
+  <p style="margin-top:0">依《中小學數位與教學指引—數位學習教學方案》格式：設計理念、AI 素養、學習目標、六節教學活動、評量規準與教學反思。</p>
+  <a class="btn" href="lesson.html" data-toast="開啟教案頁">看完整教案</a>
+ </div></details>
+ <details><summary>學習評量規準</summary><div class="in" style="overflow-x:auto">
+  <table>
+   <thead><tr><th>評量面向</th><th>評量方式</th><th>優秀 A</th><th>良好 B</th><th>待加強 C</th></tr></thead>
+   <tbody>
+    <tr><td>行星分類</td><td>比較表</td><td>分類與特徵完整正確</td><td>大致正確</td><td>分類有錯</td></tr>
+    <tr><td>推論創作</td><td>簡報、報告</td><td>每個特徵都有環境理由</td><td>部分有理由</td><td>只有外觀描述</td></tr>
+    <tr><td>AI 倫理</td><td>觀察、檢查表</td><td>說出界線並自己發現圖的錯誤</td><td>說得出界線</td><td>需提示</td></tr>
+    <tr><td>實體化</td><td>徽章、回顧發言</td><td>說得出用到的科技與過程</td><td>完成作品</td><td>需協助完成</td></tr>
+   </tbody>
+  </table>
+ </div></details>
+ <details><summary>教師教學省思</summary><div class="in">
+  <ul style="margin-top:0">
+   <li><span class="dot y"></span>AI 的回答要查證：有組別漏了地球、把天王星和海王星弄混，下次加「組間互查比較表」。</li>
+   <li><span class="dot g"></span>分類做得到、推論偏弱：每個外星人特徵都要附一句「因為這顆星球……」。</li>
+   <li><span class="dot y"></span>徽章改印「組別＋座號@Gemini AI」，公開分享更安心。</li>
+  </ul>
+ </div></details>
+</section>
+
+<section id="media">
+ <h2>成果影片與分享</h2>
+ <div class="slot">成果影片製作中，完成後嵌在這裡。</div>
+</section>
+
+</main>
+
+<footer>
+ 車城國小資訊老師徐吉德整理製作@2026
+ <div class="ver">v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mx" aria-label="關閉">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const LESSONS=[
+ {no:1,color:'var(--c1)',title:'星際探險家',sub:'用 E度 查證類地與類木',
+  four:[['教師導學',5],['學生自學',25],['組內共學',10]],ai:{min:20,tool:'E度',light:'y'},
+  acts:['提問：木星上的居民會長什麼樣子？要先知道什麼？','向 E度 提問，填類地／類木比較表','組內互查比較表（地球也要分到）','完成前測'],
+  evidence:'比較表、前測成績',photo:''},
+ {no:2,color:'var(--c2)',title:'外星生物設計師',sub:'和 E度 討論外星人',
+  four:[['教師導學',5],['組內共學',5],['學生自學',20],['組間互學',10]],ai:{min:20,tool:'E度繪圖精靈',light:'y'},
+  acts:['老師示範怎麼追問 E度','各組選一顆星球（地球除外）','和 E度 討論外星人模樣與生活環境，至少追問 3 題','各組分享「這個外星人＿＿，因為這顆星球＿＿」'],
+  evidence:'E度 對話截圖',photo:''},
+ {no:3,color:'var(--c3)',title:'Canva 變身外星人',sub:'去背合成，共編簡報',
+  four:[['教師導學',10],['學生自學',15],['組內共學',15]],ai:{min:15,tool:'Canva 去背',light:'g'},
+  acts:['老師示範 Canva 去背與合成','用自己的臉做成外星人（只用自己的照片）','共編簡報：星球類別、環境、特徵＋理由'],
+  evidence:'Canva 簡報（Classroom 繳交）',photo:''},
+ {no:4,color:'var(--c4)',title:'分組上台',sub:'用句型互評',
+  four:[['組間互學',35],['教師導學',5]],ai:{min:0,tool:'',light:'n'},
+  acts:['各組上台 2–3 分鐘報告','聽眾在因材網互動區用句型互評','老師歸納常見錯誤'],
+  evidence:'上台報告、互評留言',photo:''},
+ {no:5,color:'var(--c5)',title:'數位防護罩＋中文詠唱術',sub:'先懂界線，再用快AI',
+  four:[['教師導學',10],['學生自學',20],['組內共學',10]],ai:{min:20,tool:'Gemini 生圖',light:'y'},
+  acts:['影像使用界線：不用他人肖像、不惡意改圖','用星際鑰匙圈任務網站產生提示詞，Gemini 生成延續設定的圖','用魔法圓檢查表互查，標註「@Gemini AI」'],
+  evidence:'網站小測驗、Gemini 圖、檢查表',photo:''},
+ {no:6,color:'var(--c6)',title:'實體傳送門',sub:'徽章機壓鑰匙圈',
+  four:[['組內共學',20],['組間互學',10],['教師導學',10]],ai:{min:0,tool:'',light:'n'},
+  acts:['分工操作徽章機，壓成鑰匙圈','作品上傳學生作品畫廊，互相按讚','回顧：慢AI和快AI有什麼不同？'],
+  evidence:'徽章鑰匙圈、畫廊作品、回顧發言',photo:''}
+];
+const track=document.getElementById('track'),dots=document.getElementById('dots');
+function aiTag(l){return l.ai.min?`<span class="tag ai"><span class="dot ${l.ai.light}"></span>使用AI：${l.ai.tool} ${l.ai.min}分</span>`:`<span class="tag ai"><span class="dot n"></span>本節不用 AI</span>`}
+LESSONS.forEach((l,i)=>{
+ const el=document.createElement('article');el.className='lesson';
+ el.innerHTML=`<div class="hd" style="background:${l.color}"><span class="no">0${l.no}</span><h3>第${l.no}節｜${l.title}</h3><p>${l.sub}</p></div>
+ <div class="bd"><div class="tags">${l.four.map(f=>`<span class="tag">${f[0]} ${f[1]}分</span>`).join('')}</div><div class="tags">${aiTag(l)}</div>
+ <ul>${l.acts.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <div style="font-size:.85rem;color:var(--muted)">學習證據：${l.evidence}</div>
+ <div class="photo" data-i="${i}" role="button" tabindex="0">${l.photo?`<img src="${l.photo}" alt="第${l.no}節課堂照片" loading="lazy">`:'課堂照片待補<br><small>點這裡看本節詳細</small>'}</div></div>`;
+ track.appendChild(el);
+ const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d);
+});
+const step=()=>track.querySelector('.lesson').getBoundingClientRect().width+16;
+document.getElementById('prev').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
+track.addEventListener('scroll',()=>{const k=Math.round(track.scrollLeft/step());[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===Math.min(k,LESSONS.length-1)))});
+// modal
+const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');
+function openModal(i){const l=LESSONS[i];
+ mbody.innerHTML=`<h3 style="margin-top:0;color:var(--deep)">第${l.no}節｜${l.title}</h3>${l.photo?`<img src="${l.photo}" alt="" style="width:100%;border-radius:10px">`:'<div class="slot" style="padding:18px">課堂照片待補</div>'}
+ <p><b>四學：</b>${l.four.map(f=>f[0]+' '+f[1]+' 分').join('、')}</p><p><b>AI：</b>${l.ai.min?l.ai.tool+' '+l.ai.min+' 分':'本節不用 AI'}</p>
+ <ul>${l.acts.map(a=>`<li>${a}</li>`).join('')}</ul><p><b>學習證據：</b>${l.evidence}</p>`;
+ modal.classList.add('open');document.getElementById('mx').focus()}
+track.addEventListener('click',e=>{const p=e.target.closest('.photo');if(p)openModal(+p.dataset.i)});
+track.addEventListener('keydown',e=>{const p=e.target.closest('.photo');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openModal(+p.dataset.i)}});
+document.getElementById('mx').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+// burger
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+// toast
+const toast=document.getElementById('toast');let tt;
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}
+document.querySelectorAll('[data-toast]').forEach(a=>a.addEventListener('click',()=>showToast(a.dataset.toast)));
+// hero visual: show image if present
+const hv=new Image();hv.onload=()=>{document.getElementById('heroVisual').innerHTML='';document.getElementById('heroVisual').appendChild(hv);hv.alt='星之航道課程主視覺'};hv.src='images/hero.png';
+</script>
+</body>
+</html>

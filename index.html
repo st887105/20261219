@@ -35,7 +35,7 @@ nav.menu a:hover{color:#fff;text-decoration:underline}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
 .chip{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:.88rem}
 .visual{border-radius:14px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;color:#cfe9eb;overflow:hidden}
-.visual img{width:100%;height:100%;object-fit:cover;display:block}
+.visual img{width:100%;height:100%;object-fit:contain;display:block;background:#f4f6f7}
 .updated{font-size:.85rem;color:#b9dfe2;margin-top:10px}
 /* sections */
 section{padding:38px 0 8px}
@@ -237,7 +237,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
 
 <footer>
  車城國小資訊老師徐吉德整理製作@2026
- <div class="ver">v1.1｜2026-12-19 全班 20 人；Canva 去背不計入 AI 時間（學生用 AI 60 分）<br>v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
+ <div class="ver">v1.2｜2026-12-19 放入課程主視覺與 9 張課堂照片（徽章姓名已模糊）<br>v1.1｜2026-12-19 全班 20 人；Canva 去背不計入 AI 時間（學生用 AI 60 分）<br>v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mx" aria-label="關閉">×</button><div id="mbody"></div></div></div>
@@ -248,27 +248,27 @@ const LESSONS=[
  {no:1,color:'var(--c1)',title:'星際探險家',sub:'用 E度 查證類地與類木',
   four:[['教師導學',5],['學生自學',25],['組內共學',10]],ai:{min:20,tool:'E度',light:'y'},
   acts:['提問：木星上的居民會長什麼樣子？要先知道什麼？','向 E度 提問，填類地／類木比較表','組內互查比較表（地球也要分到）','完成前測'],
-  evidence:'比較表、前測成績',photo:''},
+  evidence:'比較表、前測成績',photos:[{src:'images/l1-094528.jpg',cap:'查證後整理的類地、類木比較'}]},
  {no:2,color:'var(--c2)',title:'外星生物設計師',sub:'和 E度 討論外星人',
   four:[['教師導學',5],['組內共學',5],['學生自學',20],['組間互學',10]],ai:{min:20,tool:'E度繪圖精靈',light:'y'},
   acts:['老師示範怎麼追問 E度','各組選一顆星球（地球除外）','和 E度 討論外星人模樣與生活環境，至少追問 3 題','各組分享「這個外星人＿＿，因為這顆星球＿＿」'],
-  evidence:'E度 對話截圖',photo:''},
+  evidence:'E度 對話截圖',photos:[]},
  {no:3,color:'var(--c3)',title:'Canva 變身外星人',sub:'去背合成，共編簡報',
   four:[['教師導學',10],['學生自學',15],['組內共學',15]],ai:{min:0,tool:'',light:'n'},
   acts:['老師示範 Canva 去背與合成','用自己的臉做成外星人（只用自己的照片）','共編簡報：星球類別、環境、特徵＋理由'],
-  evidence:'Canva 簡報（Classroom 繳交）',photo:''},
+  evidence:'Canva 簡報（Classroom 繳交）',photos:[{src:'images/l3-094228.jpg',cap:'用自己的臉做成的水星外星人'}]},
  {no:4,color:'var(--c4)',title:'分組上台',sub:'用句型互評',
   four:[['組間互學',35],['教師導學',5]],ai:{min:0,tool:'',light:'n'},
   acts:['各組上台 2–3 分鐘報告','聽眾在因材網互動區用句型互評','老師歸納常見錯誤'],
-  evidence:'上台報告、互評留言',photo:''},
+  evidence:'上台報告、互評留言',photos:[{src:'images/l4-100304.jpg',cap:'上台介紹水星人的特徵'},{src:'images/l4-095131.jpg',cap:'我感覺木星人的模樣'}]},
  {no:5,color:'var(--c5)',title:'數位防護罩＋中文詠唱術',sub:'先懂界線，再用快AI',
   four:[['教師導學',10],['學生自學',20],['組內共學',10]],ai:{min:20,tool:'Gemini 生圖',light:'y'},
   acts:['影像使用界線：不用他人肖像、不惡意改圖','用星際鑰匙圈任務網站產生提示詞，Gemini 生成延續設定的圖','用魔法圓檢查表互查，標註「@Gemini AI」'],
-  evidence:'網站小測驗、Gemini 圖、檢查表',photo:''},
+  evidence:'網站小測驗、Gemini 圖、檢查表',photos:[{src:'images/l5-094800.jpg',cap:'Gemini 延續設定生成的圖，標註「@Gemini AI」（姓名已模糊）'}]},
  {no:6,color:'var(--c6)',title:'實體傳送門',sub:'徽章機壓鑰匙圈',
   four:[['組內共學',20],['組間互學',10],['教師導學',10]],ai:{min:0,tool:'',light:'n'},
   acts:['分工操作徽章機，壓成鑰匙圈','作品上傳學生作品畫廊，互相按讚','回顧：慢AI和快AI有什麼不同？'],
-  evidence:'徽章鑰匙圈、畫廊作品、回顧發言',photo:''}
+  evidence:'徽章鑰匙圈、畫廊作品、回顧發言',photos:[{src:'images/l6-094014.jpg',cap:'分工操作徽章機'},{src:'images/l6-094914.jpg',cap:'數位作品變成摸得到的紀念'},{src:'images/l6-101043.jpg',cap:'帶著自己的鑰匙圈'},{src:'images/l6-100002.jpg',cap:'星之航道，任務完成'}]}
 ];
 const track=document.getElementById('track'),dots=document.getElementById('dots');
 function aiTag(l){return l.ai.min?`<span class="tag ai"><span class="dot ${l.ai.light}"></span>使用AI：${l.ai.tool} ${l.ai.min}分</span>`:`<span class="tag ai"><span class="dot n"></span>本節不用 AI</span>`}
@@ -278,7 +278,7 @@ LESSONS.forEach((l,i)=>{
  <div class="bd"><div class="tags">${l.four.map(f=>`<span class="tag">${f[0]} ${f[1]}分</span>`).join('')}</div><div class="tags">${aiTag(l)}</div>
  <ul>${l.acts.map(a=>`<li>${a}</li>`).join('')}</ul>
  <div style="font-size:.85rem;color:var(--muted)">學習證據：${l.evidence}</div>
- <div class="photo" data-i="${i}" role="button" tabindex="0">${l.photo?`<img src="${l.photo}" alt="第${l.no}節課堂照片" loading="lazy">`:'課堂照片待補<br><small>點這裡看本節詳細</small>'}</div></div>`;
+ <div class="photo" data-i="${i}" role="button" tabindex="0">${l.photos.length?`<img src="${l.photos[0].src}" alt="${l.photos[0].cap}" loading="lazy">`:'課堂照片待補<br><small>點這裡看本節詳細</small>'}</div>${l.photos.length>1?`<div style="font-size:.8rem;color:var(--muted);text-align:right">共 ${l.photos.length} 張，點照片看全部</div>`:''}</div>`;
  track.appendChild(el);
  const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d);
 });
@@ -289,7 +289,7 @@ track.addEventListener('scroll',()=>{const k=Math.round(track.scrollLeft/step())
 // modal
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');
 function openModal(i){const l=LESSONS[i];
- mbody.innerHTML=`<h3 style="margin-top:0;color:var(--deep)">第${l.no}節｜${l.title}</h3>${l.photo?`<img src="${l.photo}" alt="" style="width:100%;border-radius:10px">`:'<div class="slot" style="padding:18px">課堂照片待補</div>'}
+ mbody.innerHTML=`<h3 style="margin-top:0;color:var(--deep)">第${l.no}節｜${l.title}</h3>${l.photos.length?l.photos.map(p=>`<figure style="margin:0 0 12px"><img src="${p.src}" alt="${p.cap}" style="width:100%;border-radius:10px" loading="lazy"><figcaption style="font-size:.85rem;color:var(--muted)">${p.cap}</figcaption></figure>`).join(''):'<div class="slot" style="padding:18px">課堂照片待補</div>'}
  <p><b>四學：</b>${l.four.map(f=>f[0]+' '+f[1]+' 分').join('、')}</p><p><b>AI：</b>${l.ai.min?l.ai.tool+' '+l.ai.min+' 分':'本節不用 AI'}</p>
  <ul>${l.acts.map(a=>`<li>${a}</li>`).join('')}</ul><p><b>學習證據：</b>${l.evidence}</p>`;
  modal.classList.add('open');document.getElementById('mx').focus()}
@@ -307,7 +307,7 @@ const toast=document.getElementById('toast');let tt;
 function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}
 document.querySelectorAll('[data-toast]').forEach(a=>a.addEventListener('click',()=>showToast(a.dataset.toast)));
 // hero visual: show image if present
-const hv=new Image();hv.onload=()=>{document.getElementById('heroVisual').innerHTML='';document.getElementById('heroVisual').appendChild(hv);hv.alt='星之航道課程主視覺'};hv.src='images/hero.png';
+const hv=new Image();hv.onload=()=>{document.getElementById('heroVisual').innerHTML='';document.getElementById('heroVisual').appendChild(hv);hv.alt='星之航道課程主視覺'};hv.src='images/hero.jpg';
 </script>
 </body>
 </html>

@@ -53,8 +53,10 @@ h2 small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
 .flow b{color:var(--teal)}
 /* carousel */
 .car{position:relative}
-.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
-.lesson{flex:0 0 min(360px,86%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:4px 0 6px}
+@media(max-width:1000px){.track{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.track{grid-template-columns:1fr}}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .lesson .hd{color:#fff;padding:14px 16px 12px;position:relative}
 .lesson .no{position:absolute;top:10px;right:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700}
 .lesson .hd h3{margin:0;font-size:1.15rem;padding-right:48px}
@@ -149,11 +151,10 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
 </section>
 
 <section id="lessons">
- <h2>六節課<small>左右滑動，點照片看詳細</small></h2>
+ <h2>六節課<small>一次看完六節，點照片看詳細</small></h2>
  <p class="lead">每節 40 分鐘，標出數位四學與學生使用 AI 的時間。</p>
  <div class="car">
   <div class="track" id="track"></div>
-  <div class="nav"><button id="prev" aria-label="上一節">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="下一節">›</button></div>
  </div>
 </section>
 
@@ -237,7 +238,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
 
 <footer>
  車城國小資訊老師徐吉德整理製作@2026
- <div class="ver">v1.3｜2026-12-19 第2節補 E度 對話截圖、第5節補任務網站截圖；學習單改版（題目精簡、格子加大、刪自我評量）<br>v1.2｜2026-12-19 放入課程主視覺與 9 張課堂照片（徽章姓名已模糊）<br>v1.1｜2026-12-19 全班 20 人；Canva 去背不計入 AI 時間（學生用 AI 60 分）<br>v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
+ <div class="ver">v1.4｜2026-12-19 六節課改成上下兩排（1–3、4–6），不用左右滑動<br>v1.3｜2026-12-19 第2節補 E度 對話截圖、第5節補任務網站截圖；學習單改版（題目精簡、格子加大、刪自我評量）<br>v1.2｜2026-12-19 放入課程主視覺與 9 張課堂照片（徽章姓名已模糊）<br>v1.1｜2026-12-19 全班 20 人；Canva 去背不計入 AI 時間（學生用 AI 60 分）<br>v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mx" aria-label="關閉">×</button><div id="mbody"></div></div></div>
@@ -270,7 +271,7 @@ const LESSONS=[
   acts:['分工操作徽章機，壓成鑰匙圈','作品上傳學生作品畫廊，互相按讚','回顧：慢AI和快AI有什麼不同？'],
   evidence:'徽章鑰匙圈、畫廊作品、回顧發言',photos:[{src:'images/l6-094014.jpg',cap:'分工操作徽章機'},{src:'images/l6-094914.jpg',cap:'數位作品變成摸得到的紀念'},{src:'images/l6-101043.jpg',cap:'帶著自己的鑰匙圈'},{src:'images/l6-100002.jpg',cap:'星之航道，任務完成'}]}
 ];
-const track=document.getElementById('track'),dots=document.getElementById('dots');
+const track=document.getElementById('track');
 function aiTag(l){return l.ai.min?`<span class="tag ai"><span class="dot ${l.ai.light}"></span>使用AI：${l.ai.tool} ${l.ai.min}分</span>`:`<span class="tag ai"><span class="dot n"></span>本節不用 AI</span>`}
 LESSONS.forEach((l,i)=>{
  const el=document.createElement('article');el.className='lesson';
@@ -280,12 +281,7 @@ LESSONS.forEach((l,i)=>{
  <div style="font-size:.85rem;color:var(--muted)">學習證據：${l.evidence}</div>
  <div class="photo" data-i="${i}" role="button" tabindex="0">${l.photos.length?`<img src="${l.photos[0].src}" alt="${l.photos[0].cap}" loading="lazy">`:'課堂照片待補<br><small>點這裡看本節詳細</small>'}</div>${l.photos.length>1?`<div style="font-size:.8rem;color:var(--muted);text-align:right">共 ${l.photos.length} 張，點照片看全部</div>`:''}</div>`;
  track.appendChild(el);
- const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d);
 });
-const step=()=>track.querySelector('.lesson').getBoundingClientRect().width+16;
-document.getElementById('prev').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
-document.getElementById('next').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
-track.addEventListener('scroll',()=>{const k=Math.round(track.scrollLeft/step());[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===Math.min(k,LESSONS.length-1)))});
 // modal
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');
 function openModal(i){const l=LESSONS[i];

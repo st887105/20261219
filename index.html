@@ -201,7 +201,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
 <section id="files">
  <h2>學習單與教案</h2>
  <details open><summary>紙本學習單（A4 兩頁）</summary><div class="in">
-  <p style="margin-top:0">六個任務對應六節課，每個任務標出四學、AI 分鐘與燈號。學生只寫組別與座號。</p>
+  <p style="margin-top:0">六個任務對應六節課，每個任務標出四學、AI 分鐘與燈號。學生只寫組別與座號；書寫格加大，類地／類木比較精簡為三項。</p>
   <a class="btn" href="files/star-voyage-worksheet.pdf" target="_blank" rel="noopener" data-toast="已開啟學習單 PDF">下載學習單 PDF</a>
  </div></details>
  <details><summary>完整教案</summary><div class="in">
@@ -237,7 +237,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
 
 <footer>
  車城國小資訊老師徐吉德整理製作@2026
- <div class="ver">v1.2｜2026-12-19 放入課程主視覺與 9 張課堂照片（徽章姓名已模糊）<br>v1.1｜2026-12-19 全班 20 人；Canva 去背不計入 AI 時間（學生用 AI 60 分）<br>v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
+ <div class="ver">v1.3｜2026-12-19 第2節補 E度 對話截圖、第5節補任務網站截圖；學習單改版（題目精簡、格子加大、刪自我評量）<br>v1.2｜2026-12-19 放入課程主視覺與 9 張課堂照片（徽章姓名已模糊）<br>v1.1｜2026-12-19 全班 20 人；Canva 去背不計入 AI 時間（學生用 AI 60 分）<br>v1.0｜2026-12-19 首版：六節課、四學與 AI 時間、學習單與教案</div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mx" aria-label="關閉">×</button><div id="mbody"></div></div></div>
@@ -252,7 +252,7 @@ const LESSONS=[
  {no:2,color:'var(--c2)',title:'外星生物設計師',sub:'和 E度 討論外星人',
   four:[['教師導學',5],['組內共學',5],['學生自學',20],['組間互學',10]],ai:{min:20,tool:'E度繪圖精靈',light:'y'},
   acts:['老師示範怎麼追問 E度','各組選一顆星球（地球除外）','和 E度 討論外星人模樣與生活環境，至少追問 3 題','各組分享「這個外星人＿＿，因為這顆星球＿＿」'],
-  evidence:'E度 對話截圖',photos:[]},
+  evidence:'E度 對話截圖',photos:[{src:'images/l2-e-saturn.jpg',cap:'和 E度 追問三次：土星人有星環、衛星，還會發光'},{src:'images/l2-e-jupiter.jpg',cap:'E度 把木星人的特徵整理成清單'},{src:'images/l2-e-prompt.jpg',cap:'E度 把討論整理成生圖提示詞'},{src:'images/l2-e-ring.jpg',cap:'從「類木行星」追問到天王星的環帶'}]},
  {no:3,color:'var(--c3)',title:'Canva 變身外星人',sub:'去背合成，共編簡報',
   four:[['教師導學',10],['學生自學',15],['組內共學',15]],ai:{min:0,tool:'',light:'n'},
   acts:['老師示範 Canva 去背與合成','用自己的臉做成外星人（只用自己的照片）','共編簡報：星球類別、環境、特徵＋理由'],
@@ -264,7 +264,7 @@ const LESSONS=[
  {no:5,color:'var(--c5)',title:'數位防護罩＋中文詠唱術',sub:'先懂界線，再用快AI',
   four:[['教師導學',10],['學生自學',20],['組內共學',10]],ai:{min:20,tool:'Gemini 生圖',light:'y'},
   acts:['影像使用界線：不用他人肖像、不惡意改圖','用星際鑰匙圈任務網站產生提示詞，Gemini 生成延續設定的圖','用魔法圓檢查表互查，標註「@Gemini AI」'],
-  evidence:'網站小測驗、Gemini 圖、檢查表',photos:[{src:'images/l5-094800.jpg',cap:'Gemini 延續設定生成的圖，標註「@Gemini AI」（姓名已模糊）'}]},
+  evidence:'網站小測驗、Gemini 圖、檢查表',photos:[{src:'images/l5-shield.jpg',cap:'數位防護罩：先懂肖像權，再完成影片小測驗'},{src:'images/l5-spell.jpg',cap:'中文詠唱術：選星球、寫特徵，產生專屬提示詞'},{src:'images/l5-gemini-steps.jpg',cap:'到 Gemini 生圖的步驟與魔法圓檢查表'},{src:'images/l5-094800.jpg',cap:'Gemini 延續設定生成的圖，標註「@Gemini AI」（姓名已模糊）'},{src:'images/l5-reflection.jpg',cap:'學生的資訊倫理心得與小測驗結果'}]},
  {no:6,color:'var(--c6)',title:'實體傳送門',sub:'徽章機壓鑰匙圈',
   four:[['組內共學',20],['組間互學',10],['教師導學',10]],ai:{min:0,tool:'',light:'n'},
   acts:['分工操作徽章機，壓成鑰匙圈','作品上傳學生作品畫廊，互相按讚','回顧：慢AI和快AI有什麼不同？'],

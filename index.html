@@ -48,6 +48,14 @@ h2 small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
 .tip{border-bottom:2px dotted var(--teal);cursor:help;position:relative}
 .tip .tt{visibility:hidden;opacity:0;position:absolute;left:50%;bottom:130%;transform:translateX(-50%);width:230px;background:#16323c;color:#fff;font-size:.85rem;line-height:1.5;padding:8px 10px;border-radius:8px;transition:opacity .15s;z-index:5}
 .tip:hover .tt,.tip:focus .tt{visibility:visible;opacity:1}
+.tt{max-width:80vw}
+@media(max-width:760px){.intro .card{position:relative}.tip{position:static}.tip .tt{left:12px;right:12px;width:auto;transform:none;bottom:auto;top:auto;margin-top:6px}}
+.ev{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.ev .card{text-align:center}.ev .num{font-size:1.8rem;font-weight:800;color:var(--deep)}.ev .t{font-size:.92rem;color:var(--muted)}
+@media(max-width:760px){.ev{grid-template-columns:1fr 1fr}}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.quotes{grid-template-columns:1fr}}
+.q{background:#fff;border-left:5px solid var(--teal);border-radius:10px;padding:12px 14px}.q small{display:block;color:var(--muted);margin-top:4px}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .flow span{background:#e8f4f5;border-radius:8px;padding:4px 10px;font-size:.9rem}
 .flow b{color:var(--teal)}
@@ -121,7 +129,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
  <a class="brand" href="#top">車城國小｜星之航道PBL</a>
  <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false">☰</button>
  <nav class="menu" id="menu">
-  <a href="#intro">課程簡介</a><a href="#lessons">六節課</a><a href="#stats">四學與AI</a><a href="#rules">AI燈號</a><a href="#files">學習單與分享文</a><a href="#media">成果影片</a>
+  <a href="#intro">課程簡介</a><a href="#lessons">六節課</a><a href="#stats">四學與AI</a><a href="#evidence">學習單紀錄</a><a href="#rules">AI燈號</a><a href="#files">學習單與分享文</a><a href="#media">成果影片</a>
  </nav>
 </div></header>
 
@@ -189,6 +197,24 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
    </table>
   </div>
  </div>
+</section>
+
+<section id="evidence">
+ <h2>線上學習單紀錄<small>學生自己寫下的想法</small></h2>
+ <p class="lead">紙本學習單的任務 1～4 也放進學生的闖關網站，寫完會自動存檔。目前收到 15 份：7 份已完成、8 份還在寫。</p>
+ <div class="ev">
+  <div class="card"><div class="num">11 / 15</div><div class="t">寫對四顆類地行星</div></div>
+  <div class="card"><div class="num">11 / 15</div><div class="t">追問 E度 滿 3 題</div></div>
+  <div class="card"><div class="num">10 / 15</div><div class="t">寫出 3 個外星人特徵和理由</div></div>
+  <div class="card"><div class="num">8 / 15</div><div class="t">給別組寫回饋</div></div>
+ </div>
+ <div class="quotes">
+  <div class="q">「耐高低溫皮膚，因為白天有四百多度、晚上零下一百多度」<small>第2組｜水星外星人的特徵</small></div>
+  <div class="q">「飄在空中，因為海王星沒有土地」<small>海王星組｜外星人的特徵</small></div>
+  <div class="q">「為什麼木星是氣體？」<small>第3組｜追問 E度 的問題</small></div>
+  <div class="q">「我覺得很奇怪，因為火星沒空氣怎麼會有動物」→ 勾選「要再修」<small>海王星組｜給別組的回饋（火星其實有很稀薄的大氣，可以再查證）</small></div>
+ </div>
+ <p style="color:var(--muted);font-size:.92rem">這些數字代表「有寫」，不代表都寫對。有 4 份把 AI 或網頁的長文整段貼進任務 1，2 份回饋也是貼上 AI 的建議；下次改成短答格、限制字數，並提醒「用自己的話寫」。</p>
 </section>
 
 <section id="rules">
@@ -264,6 +290,7 @@ footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
    <li><span class="dot y"></span>AI 的回答要查證：有組別漏了地球、把天王星和海王星弄混，下次加「組間互查比較表」。</li>
    <li><span class="dot g"></span>分類做得到、推論偏弱：每個外星人特徵都要附一句「因為這顆星球……」。</li>
    <li><span class="dot y"></span>徽章改印「組別＋座號@Gemini AI」，公開分享更安心。</li>
+   <li><span class="dot y"></span>線上學習單有人整段貼上 AI 長文：任務 1 改短答、限字數，提醒「用自己的話」。</li>
   </ul>
  </div></details>
 </section>
@@ -307,7 +334,7 @@ const LESSONS=[
  {no:6,color:'var(--c6)',title:'實體傳送門',sub:'徽章機壓鑰匙圈',
   four:[['組內共學',20],['組間互學',10],['教師導學',10]],ai:{min:0,tool:'',light:'n'},
   acts:['分工操作徽章機，壓成鑰匙圈','作品上傳學生作品畫廊，互相按讚','回顧：慢AI和快AI有什麼不同？'],
-  evidence:'徽章鑰匙圈、畫廊作品、回顧發言',photos:[{src:'images/l6-094014.jpg',cap:'分工操作徽章機'},{src:'images/l6-094914.jpg',cap:'數位作品變成摸得到的紀念'},{src:'images/l6-101043.jpg',cap:'帶著自己的鑰匙圈'},{src:'images/l6-100002.jpg',cap:'星之航道，任務完成'}]}
+  evidence:'徽章鑰匙圈、畫廊作品、回顧發言',photos:[{src:'images/l6-094356.jpg',cap:'先看徽章機教學影片，再上機操作'},{src:'images/l6-094405.jpg',cap:'網站任務完成，桌上是準備壓進徽章的圖'},{src:'images/l6-094014.jpg',cap:'分工操作徽章機'},{src:'images/l6-094914.jpg',cap:'數位作品變成摸得到的紀念'},{src:'images/l6-101043.jpg',cap:'帶著自己的鑰匙圈'},{src:'images/l6-100002.jpg',cap:'星之航道，任務完成'},{src:'images/l6-100545.jpg',cap:'每個人都拿著自己的鑰匙圈（徽章圖案已模糊）'}]}
 ];
 const track=document.getElementById('track');
 function aiTag(l){return l.ai.min?`<span class="tag ai"><span class="dot ${l.ai.light}"></span>使用AI：${l.ai.tool} ${l.ai.min}分</span>`:`<span class="tag ai"><span class="dot n"></span>本節不用 AI</span>`}

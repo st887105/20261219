@@ -4,3 +4,5 @@ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}th,td{b
 blockquote{color:#555;border-left:4px solid #ddd;margin:0;padding-left:10px}
 .back{display:inline-block;margin:8px 0 16px;color:#1F4E5F}
 @media print{.back{display:none}}
+
+@media(max-width:760px){table{display:block;overflow-x:auto;max-width:100%}div.column{min-width:0}}
